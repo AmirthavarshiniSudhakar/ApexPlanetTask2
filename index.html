@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Task 2 — HTML, CSS & JavaScript Workbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF9F5;
+    --card:#FFFFFF;
+    --ink:#241F3D;
+    --ink-soft:#726C8C;
+    --violet:#5B4CC4;
+    --violet-deep:#3E31A0;
+    --mustard:#E7A93C;
+    --line:#E7E3F0;
+    --danger:#D9524A;
+    --ok:#2F9E6B;
+    --radius:16px;
+    --shadow:0 2px 6px rgba(36,31,61,0.05), 0 12px 30px rgba(36,31,61,0.08);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Manrope', sans-serif;
+    line-height:1.55;
+  }
+  h1,h2,h3{ font-family:'Fraunces', serif; margin:0; }
+  code{ font-family:'Manrope',sans-serif; background:#F1EEFA; padding:1px 6px; border-radius:5px; font-size:0.9em; }
+
+  /* ================= Top bar ================= */
+  .topbar{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:16px 32px; border-bottom:1px solid var(--line);
+    flex-wrap:wrap; gap:10px;
+  }
+  .brand{ display:flex; align-items:center; gap:10px; font-weight:700; }
+  .brand .dot{ width:12px; height:12px; border-radius:50%; background:var(--violet); }
+  .pill{
+    font-size:12.5px; font-weight:600; color:var(--violet-deep);
+    background:#EFEBFA; border:1px solid #DCD5F5; padding:5px 12px; border-radius:20px;
+  }
+
+  /* ================= Hero ================= */
+  .hero{
+    max-width:1080px; margin:0 auto; padding:64px 32px 40px;
+  }
+  .hero h1{ font-size:clamp(30px,4.2vw,46px); font-weight:600; max-width:680px; }
+  .hero p{ color:var(--ink-soft); max-width:560px; margin-top:14px; font-size:16px; }
+  .hero .steps-row{ display:flex; gap:10px; margin-top:28px; flex-wrap:wrap; }
+  .step-chip{
+    font-size:13px; font-weight:600; color:var(--violet-deep);
+    background:var(--card); border:1px solid var(--line); border-radius:10px;
+    padding:8px 14px; box-shadow:var(--shadow);
+  }
+
+  main{ max-width:1080px; margin:0 auto; padding:8px 32px 90px; }
+
+  .block{ margin-bottom:56px; scroll-margin-top:24px; }
+  .block-head{ display:flex; align-items:baseline; gap:12px; margin-bottom:6px; flex-wrap:wrap; }
+  .block-head .tag{
+    font-size:12.5px; font-weight:700; color:#fff; background:var(--violet);
+    padding:3px 10px; border-radius:7px;
+  }
+  .block-head h2{ font-size:24px; font-weight:600; }
+  .block-desc{ color:var(--ink-soft); font-size:14.5px; margin:8px 0 22px; max-width:640px; }
+
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:30px;
+  }
+
+  /* ================= Contact form ================= */
+  .form-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .field{ display:flex; flex-direction:column; gap:7px; }
+  .field.full{ grid-column:1/-1; }
+  .field label{ font-size:13.5px; font-weight:700; }
+  .field input, .field textarea{
+    font-family:'Manrope',sans-serif; font-size:15px; padding:12px 14px;
+    border-radius:10px; border:1.5px solid var(--line); background:#FCFBF8;
+    color:var(--ink); outline:none; transition:.15s border-color, .15s background;
+  }
+  .field input:focus, .field textarea:focus{ border-color:var(--violet); background:#fff; }
+  .field input.invalid, .field textarea.invalid{ border-color:var(--danger); background:#FCEEED; }
+  .field .error{ font-size:12.5px; color:var(--danger); min-height:16px; font-weight:600; }
+  textarea{ resize:vertical; min-height:100px; }
+
+  .btn{
+    font-family:'Manrope',sans-serif; font-weight:700; font-size:14.5px;
+    border:none; border-radius:10px; padding:13px 26px; cursor:pointer;
+    background:var(--violet-deep); color:#fff; transition:.15s background, .1s transform;
+  }
+  .btn:hover{ background:var(--violet); }
+  .btn:active{ transform:scale(.97); }
+
+  .banner{
+    margin-top:18px; padding:13px 16px; border-radius:10px; font-size:14px; font-weight:600;
+    display:none; align-items:center; gap:8px;
+  }
+  .banner.show{ display:flex; }
+  .banner.ok{ background:#E7F6EE; color:var(--ok); border:1px solid #BFE8D2; }
+
+  /* ================= Layout demo ================= */
+  .layout-demo{ display:flex; gap:18px; flex-wrap:wrap; }
+  .layout-nav{
+    flex:0 0 190px; display:flex; flex-direction:column; gap:8px;
+    background:#FCFBF8; border:1.5px dashed var(--line); border-radius:12px; padding:16px;
+  }
+  .layout-nav .lbl{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft); margin-bottom:4px; }
+  .layout-nav a{
+    font-size:13.5px; font-weight:600; padding:9px 11px; border-radius:8px;
+    background:#fff; border:1px solid var(--line); color:var(--ink); text-decoration:none;
+  }
+  .layout-nav a:hover{ border-color:var(--violet); color:var(--violet-deep); }
+  .layout-grid{
+    flex:1 1 380px; display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px;
+  }
+  .grid-tile{
+    background:#FCFBF8; border:1.5px dashed var(--line); border-radius:12px;
+    padding:18px 14px; font-size:13px; color:var(--ink-soft);
+  }
+  .grid-tile b{ display:block; color:var(--ink); font-size:13.5px; margin-bottom:4px; }
+  .hint{ margin-top:14px; font-size:13px; color:var(--ink-soft); }
+
+  /* ================= To-do / Gallery ================= */
+  .switcher{ display:flex; gap:8px; margin-bottom:22px; }
+  .switch-btn{
+    font-family:'Manrope',sans-serif; font-weight:700; font-size:13.5px;
+    padding:9px 18px; border-radius:22px; border:1.5px solid var(--line);
+    background:#fff; color:var(--ink-soft); cursor:pointer;
+  }
+  .switch-btn.active{ background:var(--violet-deep); border-color:var(--violet-deep); color:#fff; }
+
+  .add-row{ display:flex; gap:8px; margin-bottom:18px; }
+  .add-row input{
+    flex:1; padding:11px 14px; border-radius:10px; border:1.5px solid var(--line);
+    background:#FCFBF8; font-size:14.5px; outline:none;
+  }
+  .add-row input:focus{ border-color:var(--violet); background:#fff; }
+  .add-row button{
+    background:var(--violet-deep); color:#fff; border:none; padding:0 20px;
+    border-radius:10px; font-weight:700; cursor:pointer;
+  }
+  .add-row button:hover{ background:var(--violet); }
+
+  .todo-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:9px; }
+  .todo-list li{
+    display:flex; align-items:center; gap:11px; padding:11px 13px;
+    border:1.5px solid var(--line); border-radius:10px; background:#FCFBF8; font-size:14.5px;
+  }
+  .todo-list li.done{ background:#F3F6F1; }
+  .todo-list li.done .task-text{ text-decoration:line-through; color:var(--ink-soft); }
+  .todo-list li input[type=checkbox]{ width:17px; height:17px; accent-color:var(--violet-deep); cursor:pointer; }
+  .todo-list li .task-text{ flex:1; }
+  .todo-list li .remove-btn{
+    border:none; background:#FCEEED; color:var(--danger); cursor:pointer;
+    font-size:12px; font-weight:700; padding:5px 10px; border-radius:7px;
+  }
+  .empty-state{ color:var(--ink-soft); font-size:14px; padding:10px 2px; }
+
+  .gallery-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:12px; }
+  .gallery-grid figure{
+    margin:0; position:relative; border-radius:12px; overflow:hidden;
+    border:1.5px solid var(--line); aspect-ratio:1/1; background:#FCFBF8;
+  }
+  .gallery-grid img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .gallery-grid .del-btn{
+    position:absolute; top:6px; right:6px; background:rgba(36,31,61,0.72); color:#fff;
+    border:none; border-radius:7px; width:24px; height:24px; cursor:pointer; font-size:14px;
+  }
+
+  footer{ text-align:center; padding:30px 24px 44px; color:var(--ink-soft); font-size:13px; }
+
+  @media (max-width:640px){
+    .form-grid{ grid-template-columns:1fr; }
+    .hero{ padding:48px 20px 30px; }
+    main{ padding:8px 20px 70px; }
+    .card{ padding:22px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand"><span class="dot"></span> ApexPlanet · Task 2</div>
+    <span class="pill">Timeline: 9 days</span>
+  </div>
+
+  <header class="hero">
+    <h1>Intermediate HTML, CSS &amp; JavaScript workbook</h1>
+    <p>A contact form with live validation, a responsive Flexbox + Grid layout, and a dynamic to-do list / image gallery — all working on this one page.</p>
+    <div class="steps-row">
+      <span class="step-chip">01 Contact form</span>
+      <span class="step-chip">02 JS validation</span>
+      <span class="step-chip">03 Responsive layout</span>
+      <span class="step-chip">04 To-do &amp; gallery</span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- STEP 1 + 2 -->
+    <section class="block" id="contact">
+      <div class="block-head"><span class="tag">01 · 02</span><h2>Contact form + validation</h2></div>
+      <p class="block-desc">Fill it in and press Send. Empty fields or a badly formatted email will be flagged instantly — no page reload.</p>
+      <div class="card">
+        <form id="contactForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="nameField">Full name</label>
+              <input type="text" id="nameField" placeholder="Ada Lovelace" />
+              <span class="error" id="nameErr"></span>
+            </div>
+            <div class="field">
+              <label for="emailField">Email</label>
+              <input type="text" id="emailField" placeholder="ada@example.com" />
+              <span class="error" id="emailErr"></span>
+            </div>
+            <div class="field full">
+              <label for="msgField">Message</label>
+              <textarea id="msgField" placeholder="Tell us what you're building..."></textarea>
+              <span class="error" id="msgErr"></span>
+            </div>
+          </div>
+          <button type="submit" class="btn" id="sendBtn">Send message</button>
+          <div class="banner ok" id="successBanner">✓ Message sent — all fields passed validation.</div>
+        </form>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="block" id="layout">
+      <div class="block-head"><span class="tag">03</span><h2>Responsive layout: Flexbox + Grid</h2></div>
+      <p class="block-desc">The left column is a Flexbox nav; the right area is a CSS Grid that auto-fits its tiles. Resize the window to see it reflow live.</p>
+      <div class="card">
+        <div class="layout-demo">
+          <nav class="layout-nav">
+            <span class="lbl">Flexbox nav</span>
+            <a href="#contact">Contact</a>
+            <a href="#layout">Layout</a>
+            <a href="#apps">To-do / Gallery</a>
+          </nav>
+          <div class="layout-grid">
+            <div class="grid-tile"><b>Grid item A</b>Auto-fit column</div>
+            <div class="grid-tile"><b>Grid item B</b>Auto-fit column</div>
+            <div class="grid-tile"><b>Grid item C</b>Auto-fit column</div>
+            <div class="grid-tile"><b>Grid item D</b>Auto-fit column</div>
+          </div>
+        </div>
+        <div class="hint">↔ Try resizing your browser window — no extra breakpoints needed for this to reflow.</div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="block" id="apps">
+      <div class="block-head"><span class="tag">04</span><h2>Dynamic to-do list &amp; image gallery</h2></div>
+      <p class="block-desc">Switch between the two mini-apps below. Both add and remove items live through JavaScript DOM manipulation.</p>
+      <div class="card">
+        <div class="switcher">
+          <button class="switch-btn active" id="btnTodo">To-do list</button>
+          <button class="switch-btn" id="btnGallery">Image gallery</button>
+        </div>
+
+        <div id="todoPanel">
+          <div class="add-row">
+            <input type="text" id="todoInput" placeholder="Add a task and press Enter or click Add..." />
+            <button id="todoAdd">Add</button>
+          </div>
+          <ul class="todo-list" id="todoList"></ul>
+        </div>
+
+        <div id="galleryPanel" style="display:none;">
+          <div class="add-row">
+            <input type="text" id="galleryInput" placeholder="Paste an image URL and press Enter, or click Add sample" />
+            <button id="galleryAdd">Add</button>
+          </div>
+          <ul class="empty-state" style="list-style:none;padding:0;margin:0 0 12px;" id="galleryHint"></ul>
+          <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>Built for ApexPlanet Software Pvt Ltd · Task 2 · single HTML file, nothing to install</footer>
+
+<script>
+(function(){
+
+  /* ============ Step 1 + 2: Contact form ============ */
+  var form = document.getElementById('contactForm');
+  var nameField = document.getElementById('nameField');
+  var emailField = document.getElementById('emailField');
+  var msgField = document.getElementById('msgField');
+  var banner = document.getElementById('successBanner');
+
+  function showFieldError(input, errEl, message){
+    if(message){
+      input.classList.add('invalid');
+      errEl.textContent = message;
+      return false;
+    }
+    input.classList.remove('invalid');
+    errEl.textContent = '';
+    return true;
+  }
+
+  function isValidEmail(value){
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  }
+
+  function runValidation(){
+    var nameOk = showFieldError(
+      nameField, document.getElementById('nameErr'),
+      nameField.value.trim() === '' ? 'Please enter your name.' : ''
+    );
+
+    var emailVal = emailField.value.trim();
+    var emailOk = showFieldError(
+      emailField, document.getElementById('emailErr'),
+      emailVal === '' ? 'Please enter your email.' :
+      (!isValidEmail(emailVal) ? 'That email address doesn\'t look right.' : '')
+    );
+
+    var msgOk = showFieldError(
+      msgField, document.getElementById('msgErr'),
+      msgField.value.trim() === '' ? 'Please add a short message.' : ''
+    );
+
+    return nameOk && emailOk && msgOk;
+  }
+
+  [nameField, emailField, msgField].forEach(function(el){
+    el.addEventListener('input', runValidation);
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    banner.classList.remove('show');
+
+    if(runValidation()){
+      banner.classList.add('show');
+      form.reset();
+      [nameField, emailField, msgField].forEach(function(el){ el.classList.remove('invalid'); });
+      banner.scrollIntoView({behavior:'smooth', block:'nearest'});
+    } else {
+      var firstBad = form.querySelector('.invalid');
+      if(firstBad){
+        firstBad.scrollIntoView({behavior:'smooth', block:'center'});
+        firstBad.focus();
+      }
+    }
+  });
+
+  /* ============ Step 4a: To-do list ============ */
+  var todoInput = document.getElementById('todoInput');
+  var todoAddBtn = document.getElementById('todoAdd');
+  var todoListEl = document.getElementById('todoList');
+
+  var todos = [
+    { text: 'Build the contact form', done: true },
+    { text: 'Add JavaScript validation', done: true },
+    { text: 'Make the layout responsive', done: false }
+  ];
+
+  function escapeHtml(str){
+    var div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  function renderTodos(){
+    todoListEl.innerHTML = '';
+    if(todos.length === 0){
+      var empty = document.createElement('li');
+      empty.className = 'empty-state';
+      empty.textContent = 'No tasks yet — add one above.';
+      todoListEl.appendChild(empty);
+      return;
+    }
+    todos.forEach(function(todo, i){
+      var li = document.createElement('li');
+      if(todo.done) li.classList.add('done');
+      li.innerHTML =
+        '<input type="checkbox" class="todo-check" data-index="' + i + '" ' + (todo.done ? 'checked' : '') + ' />' +
+        '<span class="task-text">' + escapeHtml(todo.text) + '</span>' +
+        '<button class="remove-btn todo-remove" data-index="' + i + '">Remove</button>';
+      todoListEl.appendChild(li);
+    });
+  }
+
+  function addTodo(){
+    var val = todoInput.value.trim();
+    if(val === '') return;
+    todos.push({ text: val, done: false });
+    todoInput.value = '';
+    todoInput.focus();
+    renderTodos();
+  }
+
+  todoAddBtn.addEventListener('click', addTodo);
+  todoInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); addTodo(); }
+  });
+
+  todoListEl.addEventListener('click', function(e){
+    var target = e.target;
+    if(target.classList.contains('todo-remove')){
+      var i = Number(target.getAttribute('data-index'));
+      todos.splice(i, 1);
+      renderTodos();
+    }
+  });
+
+  todoListEl.addEventListener('change', function(e){
+    var target = e.target;
+    if(target.classList.contains('todo-check')){
+      var i = Number(target.getAttribute('data-index'));
+      todos[i].done = target.checked;
+      renderTodos();
+    }
+  });
+
+  renderTodos();
+
+  /* ============ Step 4b: Image gallery ============ */
+  var galleryInput = document.getElementById('galleryInput');
+  var galleryAddBtn = document.getElementById('galleryAdd');
+  var galleryGridEl = document.getElementById('galleryGrid');
+  var galleryHint = document.getElementById('galleryHint');
+
+  // Self-contained SVG placeholders: no internet connection required to see them.
+  function makePlaceholder(bgColor, label){
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300">' +
+      '<rect width="300" height="300" fill="' + bgColor + '"/>' +
+      '<text x="50%" y="50%" font-family="sans-serif" font-size="22" fill="#ffffffdd" text-anchor="middle" dominant-baseline="middle">' + label + '</text>' +
+      '</svg>';
+    return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+  }
+
+  var images = [
+    makePlaceholder('#5B4CC4', 'Photo 1'),
+    makePlaceholder('#E7A93C', 'Photo 2'),
+    makePlaceholder('#2F9E6B', 'Photo 3')
+  ];
+
+  function renderGallery(){
+    galleryGridEl.innerHTML = '';
+    if(images.length === 0){
+      galleryHint.textContent = 'No images yet — add one above.';
+      return;
+    }
+    galleryHint.textContent = '';
+    images.forEach(function(src, i){
+      var fig = document.createElement('figure');
+      var img = document.createElement('img');
+      img.src = src;
+      img.alt = 'Gallery image ' + (i + 1);
+      var btn = document.createElement('button');
+      btn.className = 'del-btn';
+      btn.setAttribute('data-index', i);
+      btn.textContent = '×';
+      fig.appendChild(img);
+      fig.appendChild(btn);
+      galleryGridEl.appendChild(fig);
+    });
+  }
+
+  function addImage(){
+    var val = galleryInput.value.trim();
+    if(val === '') return;
+    images.push(val);
+    galleryInput.value = '';
+    galleryInput.focus();
+    renderGallery();
+  }
+
+  galleryAddBtn.addEventListener('click', addImage);
+  galleryInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); addImage(); }
+  });
+
+  galleryGridEl.addEventListener('click', function(e){
+    if(e.target.classList.contains('del-btn')){
+      var i = Number(e.target.getAttribute('data-index'));
+      images.splice(i, 1);
+      renderGallery();
+    }
+  });
+
+  renderGallery();
+
+  /* ============ Switch between To-do and Gallery ============ */
+  var btnTodo = document.getElementById('btnTodo');
+  var btnGallery = document.getElementById('btnGallery');
+  var todoPanel = document.getElementById('todoPanel');
+  var galleryPanel = document.getElementById('galleryPanel');
+
+  btnTodo.addEventListener('click', function(){
+    btnTodo.classList.add('active');
+    btnGallery.classList.remove('active');
+    todoPanel.style.display = '';
+    galleryPanel.style.display = 'none';
+  });
+
+  btnGallery.addEventListener('click', function(){
+    btnGallery.classList.add('active');
+    btnTodo.classList.remove('active');
+    galleryPanel.style.display = '';
+    todoPanel.style.display = 'none';
+  });
+
+})();
+</script>
+
+</body>
+</html>
